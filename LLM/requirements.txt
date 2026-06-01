@@ -1,0 +1,18 @@
+# Core inference (pins come from vllm 0.17.1 dependency)
+vllm==0.17.1
+torch==2.10.0
+torchvision==0.25.0
+torchaudio==2.10.0
+
+# Reward model + tokenizer + data loading
+transformers>=4.45
+datasets>=2.19
+huggingface_hub>=0.24
+accelerate>=0.30
+tokenizers
+
+# Utilities used by build/RM scripts
+numpy
+tqdm
+sentencepiece
+protobuf
