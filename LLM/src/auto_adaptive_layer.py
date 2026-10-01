@@ -1,6 +1,6 @@
 """Adaptive Layer — unified dual-threshold policy with train-only auto config.
 
-Pipeline (see docs/devlog.md v8 for the spec):
+Pipeline (see docs/pipeline_spec.md):
 
   Data: data_unified/<model>/<pipeline>.json — each prompt has 32 candidates,
         each with `score` (operational RM score) and `accuracy` (eval value).
@@ -185,13 +185,13 @@ def main():
     ap.add_argument("--models", nargs="+",
                     default=["qwen3_8b_nothink", "llama31_8b", "mistral7b_v03", "qwen3_32b_nothink"])
     ap.add_argument("--pipelines", nargs="+", default=["math", "code", "general"])
-    ap.add_argument("--config", default="figures/final_results/adaptive_layer_final.csv",
+    ap.add_argument("--config", default="configs/proxy.csv",
                     help="CSV providing per-cell train_ratio, max_depth, general A_q (else defaults)")
     ap.add_argument("--knee", default="figures/final_results/knee_points.csv")
     ap.add_argument("--output", default="figures/final_results/adaptive_layer_auto.csv")
     args = ap.parse_args()
 
-    base = Path("/home/dev_admin/AdaptiveLayer")
+    base = Path(__file__).resolve().parents[1]
     # per-cell train_ratio / max_depth / general tau_q from config (else defaults)
     cfg = {}
     cfg_path = base / args.config

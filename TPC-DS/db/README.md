@@ -1,40 +1,29 @@
-# TPC-DS Data
+# Local TPC-DS tables
 
-The generated table data is intentionally not committed to GitHub because it is large.
+Do not upload the table CSV files. They can exceed a gigabyte even at a modest scale factor.
 
-Keep these files in this directory:
+The preferred path is `python prepare.py --database data/tpcds.duckdb` from the parent directory. See [the TPC-DS guide](../README.md).
 
-- `schema.sql`: DuckDB table definitions.
-- `load.sql`: DuckDB load script for local CSV files.
-
-## Regenerate The Data
-
-Use the official TPC-DS tools, or a compatible `tpcds-kit` build, to generate the table data locally.
-
-Example using `dsdgen` at scale factor 1:
-
-```bash
-dsdgen -scale 1 -dir ./db -force
-```
-
-This project expects one no-header file per table in `db/`, with names matching `load.sql`, for example:
+For existing DuckDB CSV exports, keep these files together:
 
 ```text
-db/store_sales.csv
-db/catalog_sales.csv
-db/web_sales.csv
+my_export/
+  schema.sql
+  load.sql
+  store_sales.csv
+  ... other tables referenced by load.sql
 ```
 
-If your generator writes TPC-DS `.dat` files with `|` delimiters, either convert them to the `.csv` files expected by `load.sql`, or update `load.sql` to use the generated delimiter and filenames.
+Run `python revision/run.py --csv-dir my_export --output results/from_csv` from `TPC-DS/`. The runner resolves the CSV paths against the supplied export directory, so the export need not be at its original workstation path.
 
-## Load Into DuckDB
+To create a CSV export from a generated database for the legacy notebooks:
 
-From the repository root, run the schema and load scripts in DuckDB:
-
-```sql
-.read db/schema.sql
-.read db/load.sql
+```bash
+python - <<'PY'
+import duckdb
+with duckdb.connect('data/tpcds.duckdb', read_only=True) as con:
+    con.execute("EXPORT DATABASE 'data/tpcds_export' (FORMAT CSV)")
+PY
 ```
 
-After that, the experiment scripts and notebooks can read the local `db/` directory.
-
+Run the command from `TPC-DS/` and use a new export directory. DuckDB writes its own matching schema and load scripts. To use the legacy notebooks, set their database import directory to this export, or place the export in an empty local `db/` folder. Never overwrite an existing dataset just to run a notebook. [DuckDB export documentation](https://duckdb.org/docs/lts/sql/statements/export) describes the generated format.

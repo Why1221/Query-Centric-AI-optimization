@@ -1,67 +1,53 @@
 # Query-Centric Optimization of AI Workflows
 
-via Approximate Query Processing and Proxy Models
+This repository contains the experiment code for *Query-Centric Optimization of AI Workflows via Approximate Query Processing and Proxy Models*. It evaluates oracle-call savings from sampling, proxy models, and shared labels in aggregate queries and reward-model selection.
 
-This repository contains the code and experiments for our paper. Many modern AI
-workflows — from LLM post-training pipelines to agentic reasoning tasks — can be
-expressed as declarative queries whose expensive predicate is evaluated by a
-large model or reward function. We show that two classical database techniques
-substantially reduce the number of expensive model invocations **without**
-modifying the underlying models or pipelines:
+## Start here
 
-- **Strategy AQP** — treats the workflow as an [online aggregation]
-  problem: progressively sample records, maintain a running aggregate estimate
-  with a confidence interval, and terminate early once it stabilizes within a
-  user-specified error bound.
-- **Strategy PM** — trains a lightweight, CPU-resident decision tree on a small
-  set of oracle-labeled examples to pre-filter records whose outcome can be
-  predicted with high confidence, routing only uncertain records to the
-  expensive model.
+Use Python 3.10 or 3.11 on Linux. The CPU experiments do not require a GPU or model downloads.
 
-## Repository layout
-
-```
-TPC-DS/    AQP and proxy-model experiments on TPC-DS aggregate queries
-LLM/       Both strategies on real LLM post-training pipelines
-           (math reasoning, instruction following, code generation)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python tools/smoke_test.py
 ```
 
-### `TPC-DS/`
+The smoke test uses synthetic inputs and checks the experiment code. It is not a paper benchmark.
 
-Evaluates **Strategy AQP** and **Strategy PM** on eight representative TPC-DS
-queries (Q7, 13, 50, 52, 53, 54, 55, 56) spanning SUM / AVG / COUNT aggregates,
-where the expensive predicate is evaluated by an ML classifier.
+## Repository guide
 
-- `TPC-DS_S1.ipynb`, `TPC-DS_S2.ipynb`, `TPC-DS_S2_S1_Hybrid.ipynb` — the AQP,
-  proxy-model, and hybrid strategy notebooks.
-- `TPC-DS_Comparison_Plots.ipynb`, `TPC-DS_final.ipynb` — result plots.
-- `adaptivelayer.py`, `tree.py`, `experiments.py` — supporting code.
-- `db/` — DuckDB schema/load scripts (table data is generated locally; see
-  [`TPC-DS/db/README.md`](TPC-DS/db/README.md)).
-- `tpc-ds/<q>/` — per-query SQL, predicates, and result summaries.
+| Directory | Contents | Instructions |
+| --- | --- | --- |
+| `TPC-DS/` | Aggregate queries, data generation, AQP and PM | [TPC-DS guide](TPC-DS/README.md) |
+| `TPC-DS/revision/` | BARGAIN, alternative predictors, sample-size and shared-label experiments | [Comparison guide](TPC-DS/revision/README.md) |
+| `LLM/` | Math, Code and General response generation and RM scoring | [LLM guide](LLM/README.md) |
+| `LLM/revision/` | CPU replay, embedding baselines, paired evaluation and timing | [Evaluation guide](LLM/revision/README.md) |
+| `tools/` | Offline tests and publication checks | [Tool guide](tools/README.md) |
+| `tests/` | Small estimator and selection checks | [Test guide](tests/README.md) |
 
-### `LLM/`
+Each experiment writes results to a new directory. Defaults are stored in the code and compact configuration files. Use `--help` for optional settings.
 
-Applies both strategies to best-of-N reward-model selection in LLM post-training
-across three domains (GSM8K math, UltraFeedback instruction following,
-HumanEval+/MBPP code) and four generator models. See
-[`LLM/README.md`](LLM/README.md) and [`LLM/docs/pipeline_spec.md`](LLM/docs/pipeline_spec.md)
-for full details and reproduction steps.
+## Data and reproducibility
 
-## Results in brief
+The repository contains code, SQL, configurations and instructions, not TPC-DS table data, generated responses, model weights or feature caches. Generate these inputs using the subdirectory guides. The TPC-DS runner also accepts an existing CSV export; the LLM runner accepts existing scored response pools.
 
-- On TPC-DS, Strategy AQP keeps aggregate error under 10% while reaching its
-  adaptive stopping point at 10–15% of oracle calls under balanced distributions
-  (an 85–90% reduction); Strategy PM reduces oracle calls by 60–70% on queries
-  where sampling fails to converge.
-- On LLM pipelines, Strategy AQP reaches its adaptive stopping point at 20–50%
-  of oracle calls with <5% accuracy loss on structured math and code tasks, and
-  Strategy PM reduces reward-model scoring time by up to **19×** with <10%
-  accuracy loss.
+A rerun on regenerated data reproduces the procedure, not necessarily the exact paper numbers. LLM generation is stochastic, and dataset or model revisions can change outputs. Exact numerical replay needs the same ordered input pools and configurations. Runs record input hashes, splits and versions so that these conditions can be checked. Historical result folders and manuscript files are not needed by the new command-line runners.
 
-## Citation
+Code-task generation executes model-produced Python. Run that stage in a disposable, isolated environment without credentials or access to private files. A subprocess timeout is not a security sandbox. CPU replay of existing JSON pools does not execute candidate text.
 
-This repository is the official code for the paper *"Query-Centric Optimization
-of AI Workflows via Approximate Query Processing and Proxy Models"* by Huayi
-Wang, Jun Xu, and Gromit Yeuk-Yin Chan. Please cite the paper if you use
-this code.
+## Upload to GitHub
+
+Commit the contents of this directory directly to your Git repository. No ZIP archive is needed. The directory contains the source files and running instructions, while large inputs are generated locally using the workload guides.
+
+```bash
+python tools/build_release.py
+```
+
+The command checks publication file sizes, notebook outputs and selected private-path and credential patterns. Review the files before committing. `.gitignore` excludes data and outputs generated by later runs, but it cannot remove large files already tracked in an existing Git history.
+
+## Citation and licenses
+
+Please cite *Query-Centric Optimization of AI Workflows via Approximate Query Processing and Proxy Models*, by Huayi Wang, Jun Xu, and Gromit Yeuk-Yin Chan, when using this artifact.
+
+The project code retains the existing [MIT license](LICENSE). Downloaded datasets, model weights and BARGAIN remain subject to their own licenses. Third-party model implementations are downloaded from their original repositories, not included in this source package.

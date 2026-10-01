@@ -1,0 +1,124 @@
+{
+  "note": "Definitions extracted from research scripts; imports and local paths adapted. No historical result files are packaged.",
+  "kernels": [
+    {
+      "source": "src/revision_e1_bargain.py",
+      "sha256": "13e3fcc2c36481dbc5241ee23c7256ab5759c2d7fd392b0ce5d20d4f29b8f1cf",
+      "definitions": [
+        "aggregate",
+        "relative_error",
+        "fit_shared_proxy"
+      ]
+    },
+    {
+      "source": "src/revision_e1_final.py",
+      "sha256": "fa5460e2fe47cfbc16d264a3fe52a766c5ba7af35ee2f027b121c1f387bad862",
+      "definitions": [
+        "run_pm",
+        "error_metrics",
+        "remaining_target"
+      ]
+    },
+    {
+      "source": "src/revision_e1_sweep.py",
+      "sha256": "1ce556916c117efb07c54b2ca184a2f5a8deb77f9ebb934116cbea7effdfe67f",
+      "definitions": [
+        "aqp_trial"
+      ]
+    },
+    {
+      "source": "src/revision_tpc_logistic.py",
+      "sha256": "57d00c38713e0cbb198bd2e5c797cc93352a918b095200624d4e947f5a5bedee",
+      "definitions": [
+        "fit_logistic"
+      ]
+    },
+    {
+      "source": "src/revision_tpc_remaining.py",
+      "sha256": "ec34ea7638a96d62d68ff68ef29bcd0c35c0c6f23b4b438559f94033078c4b1d",
+      "definitions": [
+        "plateau_index",
+        "noise_labels"
+      ]
+    },
+    {
+      "source": "src/revision_e1_bargain.py",
+      "sha256": "13e3fcc2c36481dbc5241ee23c7256ab5759c2d7fd392b0ce5d20d4f29b8f1cf",
+      "definitions": [
+        "CachedProxy",
+        "CachedOracle",
+        "run_bargain"
+      ]
+    },
+    {
+      "source": "src/revision_aqp_proxy_diagnostic.py",
+      "sha256": "f9e3004b304a45374b879c685ea629cdb90798ba8b0394fc32ba2ed1882c9b76",
+      "definitions": [
+        "SampleOracle"
+      ]
+    },
+    {
+      "source": "src/revision_joint_execution.py",
+      "sha256": "5c675c5e52dd3283080b6ec06cff75ac896f7ef311064542c459578bca924576",
+      "definitions": [
+        "draw_schedule",
+        "pm_plan",
+        "first_path",
+        "pm_output",
+        "aqp_output",
+        "execute_order",
+        "replay"
+      ]
+    },
+    {
+      "source": "src/revision_llm_audit.py",
+      "sha256": "bb9c02a2ef52065e398a1a13f7a4102145d56a79230b42ddb80d91cd03737817",
+      "definitions": [
+        "sha256",
+        "load_pool",
+        "pm_select",
+        "replay_eq4",
+        "uniform_budget",
+        "metric_vectors",
+        "bootstrap_means",
+        "rmk_curve"
+      ]
+    },
+    {
+      "source": "src/revision_e3_joint.py",
+      "sha256": "72dcba181636cd77f66c2286d421c70fb9133f35af46cfe6205f4ec8e8dae311",
+      "definitions": [
+        "unique_texts",
+        "make_regressor",
+        "calibrate"
+      ]
+    },
+    {
+      "source": "src/revision_e3_joint.py",
+      "sha256": "72dcba181636cd77f66c2286d421c70fb9133f35af46cfe6205f4ec8e8dae311",
+      "definitions": [
+        "Encoder"
+      ]
+    },
+    {
+      "source": "src/revision_fulltext_embedding.py",
+      "sha256": "409c26b6a1486f9f78ca689daa7fbdaa7c6cf0e252f34bb65a12ae302efce229",
+      "definitions": [
+        "tokenizer",
+        "tokenize_all",
+        "check_lengths",
+        "fulltext_chunks",
+        "aggregate_chunks",
+        "batches",
+        "FullTextEncoder"
+      ]
+    },
+    {
+      "source": "src/revision_tpc_sample_size.py",
+      "sha256": "7b3f0e54059e39e185ba9041c3a59dc4699961751bbf4cac49c1531a111a9d64",
+      "definitions": [
+        "fixed_draw_trial"
+      ]
+    }
+  ]
+}

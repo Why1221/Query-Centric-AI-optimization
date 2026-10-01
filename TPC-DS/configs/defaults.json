@@ -1,0 +1,45 @@
+{
+  "SELECTED_QUERIES": [
+    53,
+    7,
+    55,
+    52,
+    56,
+    13,
+    50,
+    54
+  ],
+  "S2_THRESHOLD": 0.9,
+  "S2_AUDIT_SAMPLE_PCT": 10.0,
+  "S2_MIN_SAMPLES_LEAF": 10,
+  "S2_SAMPLE_PCTS": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "S2_N_TRIALS": 20,
+  "S2_QUERY_OVERRIDES": {
+    "50": {
+      "threshold": 0.8,
+      "audit_sample_pct": 5.0,
+      "min_samples_leaf": 10,
+      "sample_pcts": [
+        5,
+        10,
+        15,
+        20
+      ]
+    },
+    "54": {
+      "threshold": 0.8,
+      "audit_sample_pct": 2.0,
+      "min_samples_leaf": 10,
+      "sample_pcts": [
+        10,
+        15,
+        20
+      ]
+    }
+  }
+}

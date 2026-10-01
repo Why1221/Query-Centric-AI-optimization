@@ -128,7 +128,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+",
                     default=["qwen3_8b_nothink", "llama31_8b", "mistral7b_v03", "qwen3_32b_nothink"])
-    ap.add_argument("--base", default="/home/dev_admin/AdaptiveLayer")
+    ap.add_argument("--base", default=str(Path(__file__).resolve().parents[1]))
     ap.add_argument("--out-dir", default="data_unified")
     ap.add_argument("--pipelines", nargs="+", default=["math", "code", "general"])
     args = ap.parse_args()

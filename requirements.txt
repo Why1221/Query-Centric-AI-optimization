@@ -1,0 +1,8 @@
+# CPU experiment environment (Python 3.10 or 3.11).
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+duckdb==1.5.5
+matplotlib==3.10.7
+threadpoolctl==3.6.0

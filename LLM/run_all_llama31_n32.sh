@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT_DIR}"
 
-export CONDA_ENV_NAME="${CONDA_ENV_NAME:-db_ml}"
+export CONDA_ENV_NAME="${CONDA_ENV_NAME:-}"
 export GENERATOR_MODEL_ID="${GENERATOR_MODEL_ID:-meta-llama/Llama-3.1-8B-Instruct}"
 export NUM_SAMPLES="${NUM_SAMPLES:-32}"
 export TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE:-1}"

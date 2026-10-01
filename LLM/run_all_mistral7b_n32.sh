@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT_DIR}"
 
-export CONDA_ENV_NAME="${CONDA_ENV_NAME:-db_ml}"
+export CONDA_ENV_NAME="${CONDA_ENV_NAME:-}"
 export GENERATOR_MODEL_ID="${GENERATOR_MODEL_ID:-mistralai/Mistral-7B-Instruct-v0.3}"
 export NUM_SAMPLES="${NUM_SAMPLES:-32}"
 export TENSOR_PARALLEL_SIZE="${TENSOR_PARALLEL_SIZE:-1}"
@@ -39,11 +39,9 @@ run_step () {
   sleep 5
 }
 
-# math_n32 已于 2026-04-20 跑完（SKIP_RM=1，rm_score=None），跳过。
-# 如需重跑：取消下面三行注释。
-# ( export OUTPUT_FILE="results/${MODEL_TAG}/math/data/gsm8k_scored_n32.json"
-#   export SKIP_RM="${SKIP_RM_MATH:-1}"
-#   run_step "math_n32" "${ROOT_DIR}/run_math_build.sh" )
+( export OUTPUT_FILE="results/${MODEL_TAG}/math/data/gsm8k_scored_n32.json"
+  export SKIP_RM="${SKIP_RM_MATH:-1}"
+  run_step "math_n32" "${ROOT_DIR}/run_math_build.sh" )
 
 ( export OUTPUT_FILE="results/${MODEL_TAG}/code/data/code_humaneval_plus_scored_n32.json"
   run_step "humaneval_plus_n32" "${ROOT_DIR}/run_humaneval_plus_build.sh" )
