@@ -24,7 +24,7 @@ def main():
                                           accuracy=score if task=='general' else int(score>8)))
                 pool.append(dict(prompt=f'Synthetic {task} prompt {i}',responses=responses))
             (folder/(task+'.json')).write_text(json.dumps(pool))
-        subprocess.run([sys.executable,str(ROOT/'LLM/revision/run.py'),'--data-root',str(base/'data_unified'),
+        subprocess.run([sys.executable,str(ROOT/'LLM/run.py'),'--data-root',str(base/'data_unified'),
                         '--models','qwen3_8b_nothink','--predictors','dt','ridge','--output',str(base/'results')],check=True)
         manifest=json.loads((base/'results/manifest.json').read_text())
         assert manifest['status']=='complete' and len(manifest['pools'])==3

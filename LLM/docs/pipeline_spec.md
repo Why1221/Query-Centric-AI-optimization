@@ -1,6 +1,6 @@
 # PM pipeline specification
 
-The canonical PM implementation is `src/auto_adaptive_layer.py`. The portable evaluation driver is `revision/run.py`.
+The canonical PM implementation is `src/auto_adaptive_layer.py`. The portable evaluation driver is `run.py`.
 
 ## Inputs and targets
 

@@ -10,6 +10,4 @@ python tools/smoke_test.py
 
 The tests check undefined AVG handling, sampling multiplicity and distinct-row accounting, the online plateau rule, label-cache access, shared-execution order invariance, PM branch identity, tied RM scores and complete token coverage in chunking. The smoke test also runs the command-line LLM evaluator on synthetic Math, Code and General pools.
 
-These checks do not generate benchmark data, download models, execute generated candidate code, or prove that a hardware-dependent GPU generation environment is configured correctly.
-
-See [VALIDATION.md](VALIDATION.md) for the packaging-time checks on real inputs and the workloads that were not rerun.
+The checks use synthetic data and do not require model downloads. GPU generation must be tested separately in the environment described in the LLM guide.

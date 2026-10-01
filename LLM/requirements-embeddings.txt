@@ -1,0 +1,8 @@
+-r requirements.txt
+xgboost==3.1.2
+torch==2.10.0
+transformers==4.57.3
+huggingface-hub==0.36.0
+safetensors>=0.4
+einops>=0.7
+sentencepiece

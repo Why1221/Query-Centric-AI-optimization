@@ -1,6 +1,6 @@
 # Local TPC-DS tables
 
-Do not upload the table CSV files. They can exceed a gigabyte even at a modest scale factor.
+Generate TPC-DS tables locally before running the queries. Table CSV files can exceed a gigabyte even at a modest scale factor.
 
 The preferred path is `python prepare.py --database data/tpcds.duckdb` from the parent directory. See [the TPC-DS guide](../README.md).
 
@@ -14,9 +14,9 @@ my_export/
   ... other tables referenced by load.sql
 ```
 
-Run `python revision/run.py --csv-dir my_export --output results/from_csv` from `TPC-DS/`. The runner resolves the CSV paths against the supplied export directory, so the export need not be at its original workstation path.
+Run `python run.py --csv-dir my_export --output results/from_csv` from `TPC-DS/`. The runner resolves CSV paths relative to the supplied export directory.
 
-To create a CSV export from a generated database for the legacy notebooks:
+To create a CSV export from a generated database for the notebooks:
 
 ```bash
 python - <<'PY'
@@ -26,4 +26,4 @@ with duckdb.connect('data/tpcds.duckdb', read_only=True) as con:
 PY
 ```
 
-Run the command from `TPC-DS/` and use a new export directory. DuckDB writes its own matching schema and load scripts. To use the legacy notebooks, set their database import directory to this export, or place the export in an empty local `db/` folder. Never overwrite an existing dataset just to run a notebook. [DuckDB export documentation](https://duckdb.org/docs/lts/sql/statements/export) describes the generated format.
+Run the command from `TPC-DS/` and use a new export directory. DuckDB writes its own matching schema and load scripts. To use the notebooks, set their database import directory to this export, or place the export in an empty local `db/` folder. Never overwrite an existing dataset just to run a notebook. [DuckDB export documentation](https://duckdb.org/docs/lts/sql/statements/export) describes the generated format.

@@ -1,0 +1,4 @@
+-r requirements.txt
+xgboost==3.1.2
+# Exact upstream implementation used by the experiments (not the older PyPI API).
+bargain @ https://codeload.github.com/ucbepic/BARGAIN/tar.gz/3502b1a4ffa33ae5e5e99edecada8a127f222a58#sha256=24827880f10a1fb5e1875752c54e26a393df6549a35f0467ced57a2e44efed86

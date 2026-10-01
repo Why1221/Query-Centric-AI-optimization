@@ -6,9 +6,9 @@ import unittest
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(ROOT/'TPC-DS'),str(ROOT/'TPC-DS/revision'),str(ROOT/'LLM/src')]
+sys.path[:0]=[str(ROOT/'TPC-DS'),str(ROOT/'LLM/src')]
 import experiments as helper
-import core as tpc
+import estimators as tpc
 import shared
 from auto_adaptive_layer import apply_policy
 
@@ -20,8 +20,8 @@ def load(name,path):
     return module
 
 
-llm=load('llm_test_core',ROOT/'LLM/revision/core.py')
-embedding=load('embedding_test_core',ROOT/'LLM/revision/encoders.py')
+llm=load('llm_test_core',ROOT/'LLM/src/evaluation.py')
+embedding=load('embedding_test_core',ROOT/'LLM/src/encoders.py')
 
 
 class KernelTests(unittest.TestCase):
